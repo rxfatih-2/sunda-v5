@@ -96,13 +96,13 @@ body.open .hphoto .pxw{clip-path:inset(0)}
 .dress div{text-align:center;font-size:.9rem}
 .dress i{display:block;width:56px;height:56px;border-radius:50%;margin:0 auto 8px;border:1px solid #0003;transition:transform .4s var(--ease)}
 .dress div:hover i{transform:translateY(-6px)}
-/* momen */
-.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,18px)}
-.tri .pxw{aspect-ratio:3/4;background:#e5dcc7}
-.tri .px{background-image:url(foto.jpg);background-repeat:no-repeat;background-size:auto 135%}
-.tri .a .px{background-position:30% 25%}
-.tri .b .px{background-position:66% 40%;background-size:auto 190%}
-.tri .c .px{background-position:100% 20%}
+/* momen: kiri pria, tengah berdua, kanan wanita */
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,18px);align-items:start}
+.tri .pxw{aspect-ratio:3/4;background:#e5dcc7;overflow:hidden}
+.tri .px{position:relative;inset:0;width:100%;height:100%;background-image:url(foto.jpg);background-repeat:no-repeat;background-size:cover}
+.tri .a .px{background-size:245% auto;background-position:34% 38%}
+.tri .b .px{background-size:150% auto;background-position:48% 42%}
+.tri .c .px{background-size:245% auto;background-position:62% 38%}
 .tri .pxw:nth-child(2){margin-top:clamp(18px,6vw,64px)}
 form{margin-inline:auto}
 .rsvp{max-width:560px;margin:0 auto;background:var(--card);border:var(--cb);padding:clamp(22px,5vw,42px);position:relative}
@@ -122,7 +122,7 @@ footer small{display:block;font:400 1rem var(--fb);opacity:.75;margin-top:8px}
 <canvas id="fx" data-type="dust" data-n="34" aria-hidden="true"></canvas>
 
 <!-- Audio Backsound (ganti src="musik.mp3" dengan nama file lagu Anda) -->
-<audio id="bgm" src="ssstik.io_1796202164330.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
 <button id="bgm-btn" type="button" aria-label="Putar atau jeda musik" title="Putar / Jeda Musik">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M9 18V5l12-2v13"></path>
@@ -156,9 +156,9 @@ footer small{display:block;font:400 1rem var(--fb);opacity:.75;margin-top:8px}
 </div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="tri">
- <div class="pxw a" data-r><div class="px" data-px=".05"></div></div>
- <div class="pxw b" data-r style="--d:.12s"><div class="px" data-px=".09"></div></div>
- <div class="pxw c" data-r style="--d:.24s"><div class="px" data-px=".05"></div></div>
+ <div class="pxw a" data-r><div class="px"></div></div>
+ <div class="pxw b" data-r style="--d:.12s"><div class="px"></div></div>
+ <div class="pxw c" data-r style="--d:.24s"><div class="px"></div></div>
 </div></div></section>
 
 <section class="center" style="padding-top:0"><div class="wrap"><h2 data-r>Konfirmasi kehadiran</h2><p data-r style="margin-bottom:24px">Mohon konfirmasi agar kami dapat menyiapkan tempat terbaik untuk Anda.</p>
